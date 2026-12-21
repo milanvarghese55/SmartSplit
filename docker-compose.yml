@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: smartsplit-postgres
+    environment:
+      POSTGRES_DB: smartsplit
+      POSTGRES_USER: smartsplit
+      POSTGRES_PASSWORD: smartsplit
+    ports:
+      - "5432:5432"
+    volumes:
+      - smartsplit-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U smartsplit -d smartsplit"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  smartsplit-pgdata:

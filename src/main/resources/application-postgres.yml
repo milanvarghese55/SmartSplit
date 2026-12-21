@@ -1,0 +1,18 @@
+spring:
+  config:
+    activate:
+      on-profile: postgres
+  datasource:
+    url: ${SMARTSPLIT_DB_URL:jdbc:postgresql://localhost:5432/smartsplit}
+    driver-class-name: org.postgresql.Driver
+    username: ${SMARTSPLIT_DB_USER:smartsplit}
+    password: ${SMARTSPLIT_DB_PASSWORD:smartsplit}
+  h2:
+    console:
+      enabled: false
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
